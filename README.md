@@ -21,7 +21,24 @@ The project keeps the existing Vite/React public site in `src/` and adds an Expr
 
 5. Open the Vite URL and use the **Dashboard** link. The initial admin account is the username and password configured in `.env`.
 
-The Vite development server proxies `/api` requests to `http://localhost:5000`. `CLIENT_ORIGIN` controls the API's allowed browser origin; set it to the deployed frontend origin in production. Run the production API with `npm run start:server` and build the frontend with `npm run build`.
+The Vite development server proxies `/api` requests to `http://localhost:5000`. `CLIENT_ORIGIN` controls the API's allowed browser origin; set it if you host the frontend separately.
+
+## Deploying on Render (Frontend + Backend together)
+
+The Express server in `server/index.js` serves the built Vite frontend from `dist/` alongside `/api` and `/uploads`, so both frontend and backend run from a single Render Web Service.
+
+1. Push the repository to GitHub (make sure MongoDB Atlas Network Access allows connections from Render, e.g. `0.0.0.0/0`).
+2. In Render, either create a **Blueprint** from [`render.yaml`](./render.yaml) or create a **Web Service** with:
+   - **Build Command:** `npm install && npm --prefix server install && npm run build`
+   - **Start Command:** `npm start`
+   - **Health Check Path:** `/api/health`
+3. Set the required environment variables:
+   - `MONGODB_URI`
+   - `JWT_SECRET` (at least 32 characters; auto-generated when using Blueprint)
+   - `ADMIN_USERNAME`
+   - `ADMIN_PASSWORD` (or `ADMIN_PASSWORD_HASH`)
+
+> Note: Render's free tier uses an ephemeral filesystem, so receipt images uploaded to `server/uploads` are not preserved across restarts or redeploys unless you attach a Persistent Disk or use external object storage.
 
 ## Data and administration
 

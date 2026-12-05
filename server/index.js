@@ -8,7 +8,7 @@ import jwt from 'jsonwebtoken'
 import mongoose from 'mongoose'
 import multer from 'multer'
 import { readFile } from 'node:fs/promises'
-import { mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync } from 'node:fs'
 import { join, extname, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { contentModels, ContactMessage, Order, Sequence, SiteSettings } from './models.js'
@@ -39,9 +39,13 @@ const jwtSecret = process.env.JWT_SECRET
 const adminUsername = process.env.ADMIN_USERNAME
 const adminPassword = process.env.ADMIN_PASSWORD
 const adminPasswordHash = process.env.ADMIN_PASSWORD_HASH
-const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
-  .split(',')
-  .map(origin => origin.trim())
+const allowedOrigins = [
+  ...(process.env.CLIENT_ORIGIN || 'http://localhost:5173')
+    .split(',')
+    .map(origin => origin.trim())
+    .filter(Boolean),
+  process.env.RENDER_EXTERNAL_URL,
+].filter(Boolean)
 
 if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is required in the server environment.')
 if (!jwtSecret || jwtSecret.length < 32) throw new Error('JWT_SECRET must be set to at least 32 characters.')
@@ -51,6 +55,7 @@ if (!adminUsername || (!adminPassword && !adminPasswordHash)) {
 
 const passwordHash = adminPasswordHash || await bcrypt.hash(adminPassword, 12)
 const app = express()
+app.set('trust proxy', 1)
 const collectionKeys = Object.keys(contentModels)
 const statuses = ['Received', 'Confirmed', 'Processing', 'Ready', 'Completed', 'Cancelled']
 const publicSubmissionLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30 })
@@ -82,8 +87,19 @@ const defaultSettings = {
   requestDescription: "Fill in the form and we'll confirm availability and arrange delivery or collection.",
 }
 
-app.use(helmet())
-app.use(cors({ origin: allowedOrigins, credentials: true }))
+app.use(helmet({
+  contentSecurityPolicy: false,
+  crossOriginEmbedderPolicy: false,
+}))
+app.use(cors((req, callback) => {
+  const requestOrigin = req.get('origin')
+  const sameOrigin = `${req.protocol}://${req.get('host')}`
+  const isAllowed = !requestOrigin
+    || allowedOrigins.includes('*')
+    || allowedOrigins.includes(requestOrigin)
+    || requestOrigin === sameOrigin
+  callback(null, { origin: isAllowed, credentials: true })
+}))
 app.use(express.json({ limit: '1mb' }))
 app.use('/uploads', express.static(uploadsDir))
 
@@ -314,6 +330,19 @@ app.get('/api/admin/summary', requireAdmin, asyncRoute(async (req, res) => {
     contentCounts: Object.fromEntries(collections),
   })
 }))
+
+const clientDistDir = join(__dirname, '..', 'dist')
+const clientIndexFile = join(clientDistDir, 'index.html')
+
+if (existsSync(clientIndexFile)) {
+  app.use(express.static(clientDistDir))
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' || req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+      return next()
+    }
+    return res.sendFile(clientIndexFile)
+  })
+}
 
 app.use((err, req, res, next) => {
   console.error(err)

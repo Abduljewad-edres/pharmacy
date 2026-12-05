@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: medicare-pharmacy
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm --prefix server install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+
