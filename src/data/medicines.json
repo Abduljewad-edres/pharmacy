@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1,
+    "name": "Paracetamol 500mg",
+    "category": "Pain Relief",
+    "description": "Effective pain relief and fever reducer suitable for adults and children over 12.",
+    "availability": "In Stock",
+    "price": 25,
+    "image": "https://placehold.co/300x200/16a34a/ffffff?text=Paracetamol"
+  },
+  {
+    "id": 2,
+    "name": "Amoxicillin 250mg",
+    "category": "Antibiotics",
+    "description": "Broad-spectrum antibiotic for treating bacterial infections. Prescription required.",
+    "availability": "In Stock",
+    "price": 120,
+    "image": "https://placehold.co/300x200/2563eb/ffffff?text=Amoxicillin"
+  },
+  {
+    "id": 3,
+    "name": "Vitamin C 1000mg",
+    "category": "Vitamins",
+    "description": "High-dose vitamin C supplement to support immune system and overall health.",
+    "availability": "In Stock",
+    "price": 85,
+    "image": "https://placehold.co/300x200/f59e0b/ffffff?text=Vitamin+C"
+  },
+  {
+    "id": 4,
+    "name": "Metformin 500mg",
+    "category": "Diabetes",
+    "description": "Oral diabetes medicine for type 2 diabetes management. Prescription required.",
+    "availability": "In Stock",
+    "price": 95,
+    "image": "https://placehold.co/300x200/7c3aed/ffffff?text=Metformin"
+  },
+  {
+    "id": 5,
+    "name": "Ibuprofen 400mg",
+    "category": "Pain Relief",
+    "description": "Anti-inflammatory pain reliever for headaches, muscle aches, and arthritis.",
+    "availability": "In Stock",
+    "price": 35,
+    "image": "https://placehold.co/300x200/dc2626/ffffff?text=Ibuprofen"
+  },
+  {
+    "id": 6,
+    "name": "Cetirizine 10mg",
+    "category": "Allergy",
+    "description": "Non-drowsy antihistamine for allergy relief including hay fever and hives.",
+    "availability": "In Stock",
+    "price": 45,
+    "image": "https://placehold.co/300x200/0891b2/ffffff?text=Cetirizine"
+  },
+  {
+    "id": 7,
+    "name": "Children's Paracetamol Syrup",
+    "category": "Children's Medicines",
+    "description": "Gentle fever and pain relief syrup specially formulated for children aged 2-12.",
+    "availability": "In Stock",
+    "price": 60,
+    "image": "https://placehold.co/300x200/ec4899/ffffff?text=Kids+Syrup"
+  },
+  {
+    "id": 8,
+    "name": "Amlodipine 5mg",
+    "category": "Heart Medicines",
+    "description": "Calcium channel blocker for treating high blood pressure and angina. Prescription required.",
+    "availability": "In Stock",
+    "price": 110,
+    "image": "https://placehold.co/300x200/be123c/ffffff?text=Amlodipine"
+  },
+  {
+    "id": 9,
+    "name": "Omeprazole 20mg",
+    "category": "Digestive Health",
+    "description": "Proton pump inhibitor for treating acid reflux, heartburn, and stomach ulcers.",
+    "availability": "In Stock",
+    "price": 75,
+    "image": "https://placehold.co/300x200/059669/ffffff?text=Omeprazole"
+  },
+  {
+    "id": 10,
+    "name": "Vitamin D3 1000 IU",
+    "category": "Vitamins",
+    "description": "Essential vitamin D supplement for bone health and immune system support.",
+    "availability": "In Stock",
+    "price": 90,
+    "image": "https://placehold.co/300x200/d97706/ffffff?text=Vitamin+D3"
+  },
+  {
+    "id": 11,
+    "name": "Hydrocortisone Cream 1%",
+    "category": "Skin Care",
+    "description": "Mild topical steroid cream for relief of itching, redness and skin irritation.",
+    "availability": "In Stock",
+    "price": 55,
+    "image": "https://placehold.co/300x200/84cc16/ffffff?text=Hydrocortisone"
+  },
+  {
+    "id": 12,
+    "name": "Eye Drops Lubricant",
+    "category": "Eye Care",
+    "description": "Preservative-free lubricating eye drops for dry, irritated eyes.",
+    "availability": "In Stock",
+    "price": 70,
+    "image": "https://placehold.co/300x200/0ea5e9/ffffff?text=Eye+Drops"
+  },
+  {
+    "id": 13,
+    "name": "Multivitamin Complex",
+    "category": "Vitamins",
+    "description": "Complete daily multivitamin with essential vitamins and minerals for overall health.",
+    "availability": "In Stock",
+    "price": 130,
+    "image": "https://placehold.co/300x200/16a34a/ffffff?text=Multivitamin"
+  },
+  {
+    "id": 14,
+    "name": "Atorvastatin 10mg",
+    "category": "Heart Medicines",
+    "description": "Statin medication for lowering cholesterol and reducing cardiovascular risk. Prescription required.",
+    "availability": "Limited Stock",
+    "price": 140,
+    "image": "https://placehold.co/300x200/9f1239/ffffff?text=Atorvastatin"
+  },
+  {
+    "id": 15,
+    "name": "Azithromycin 500mg",
+    "category": "Antibiotics",
+    "description": "Antibiotic for respiratory and skin infections. Prescription required.",
+    "availability": "In Stock",
+    "price": 150,
+    "image": "https://placehold.co/300x200/1d4ed8/ffffff?text=Azithromycin"
+  }
+]

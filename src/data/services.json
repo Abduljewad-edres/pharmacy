@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "name": "Prescription Medicines",
+    "description": "We dispense all NHS and private prescriptions accurately and efficiently. Our licensed pharmacists review every prescription to ensure safety and correct dosage.",
+    "icon": "FaFilePrescription",
+    "color": "green"
+  },
+  {
+    "id": 2,
+    "name": "OTC Medicines",
+    "description": "Wide range of over-the-counter medicines available without a prescription. Our team helps you choose the right product for your needs.",
+    "icon": "FaPills",
+    "color": "blue"
+  },
+  {
+    "id": 3,
+    "name": "Blood Pressure Check",
+    "description": "Free blood pressure monitoring service available during pharmacy hours. Quick, accurate readings with professional health advice.",
+    "icon": "FaHeartbeat",
+    "color": "red"
+  },
+  {
+    "id": 4,
+    "name": "Diabetes Care",
+    "description": "Comprehensive diabetes management support including glucose monitoring, insulin supplies, and lifestyle counselling.",
+    "icon": "FaSyringe",
+    "color": "purple"
+  },
+  {
+    "id": 5,
+    "name": "Home Delivery",
+    "description": "Same-day and next-day medicine delivery to your doorstep. Prescription medicines delivered safely and securely.",
+    "icon": "FaTruck",
+    "color": "yellow"
+  },
+  {
+    "id": 6,
+    "name": "Health Consultation",
+    "description": "Private consultations with our qualified pharmacists for health concerns, medication queries, and general wellness advice.",
+    "icon": "FaUserMd",
+    "color": "teal"
+  },
+  {
+    "id": 7,
+    "name": "First Aid Supplies",
+    "description": "Full range of first aid products including bandages, wound care, antiseptics, and medical equipment for home and workplace.",
+    "icon": "FaFirstAid",
+    "color": "orange"
+  },
+  {
+    "id": 8,
+    "name": "Vaccination Services",
+    "description": "Flu jabs, travel vaccinations, and other immunisation services provided by trained pharmacists in a safe, private setting.",
+    "icon": "FaVials",
+    "color": "indigo"
+  },
+  {
+    "id": 9,
+    "name": "Lab Services",
+    "description": "On-site health checks including cholesterol testing, blood glucose screening, and BMI assessment for a full health picture.",
+    "icon": "FaFlask",
+    "color": "pink"
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "title": "20% Off Vitamins & Supplements",
+    "description": "Stock up on your daily vitamins and health supplements at a great discount this month.",
+    "badge": "20% OFF",
+    "badgeColor": "green",
+    "image": "https://placehold.co/400x200/16a34a/ffffff?text=Vitamins+Sale",
+    "expires": "2025-08-31"
+  },
+  {
+    "id": 2,
+    "title": "Free Delivery on Orders Over £25",
+    "description": "Order your medicines online and get free same-day delivery when you spend £25 or more.",
+    "badge": "FREE DELIVERY",
+    "badgeColor": "blue",
+    "image": "https://placehold.co/400x200/2563eb/ffffff?text=Free+Delivery",
+    "expires": "2025-07-31"
+  },
+  {
+    "id": 3,
+    "title": "New: Children's Health Range",
+    "description": "Newly arrived children's medicines, vitamins, and health products. Safe, trusted, and effective.",
+    "badge": "NEW ARRIVAL",
+    "badgeColor": "pink",
+    "image": "https://placehold.co/400x200/ec4899/ffffff?text=Kids+Range",
+    "expires": "2025-09-30"
+  },
+  {
+    "id": 4,
+    "title": "Seasonal Flu Vaccination",
+    "description": "Protect yourself this flu season. Walk-in vaccinations available daily. Book online for priority slots.",
+    "badge": "SEASONAL",
+    "badgeColor": "yellow",
+    "image": "https://placehold.co/400x200/d97706/ffffff?text=Flu+Vaccine",
+    "expires": "2025-10-31"
+  },
+  {
+    "id": 5,
+    "title": "Buy 2 Get 1 Free — First Aid Supplies",
+    "description": "Build your home first aid kit and save. Buy any 2 first aid products and get a third absolutely free.",
+    "badge": "BUY 2 GET 1",
+    "badgeColor": "orange",
+    "image": "https://placehold.co/400x200/ea580c/ffffff?text=First+Aid+Deal",
+    "expires": "2025-07-31"
+  },
+  {
+    "id": 6,
+    "title": "Diabetes Care Bundle",
+    "description": "Complete diabetes management kit including glucose monitor, test strips, and lancets at a bundle price.",
+    "badge": "BUNDLE DEAL",
+    "badgeColor": "purple",
+    "image": "https://placehold.co/400x200/7c3aed/ffffff?text=Diabetes+Bundle",
+    "expires": "2025-08-15"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  { "id": 1, "name": "Pain Relief", "icon": "FaPills", "count": 45 },
+  { "id": 2, "name": "Antibiotics", "icon": "FaCapsules", "count": 30 },
+  { "id": 3, "name": "Vitamins", "icon": "FaLeaf", "count": 60 },
+  { "id": 4, "name": "Children's Medicines", "icon": "FaBaby", "count": 25 },
+  { "id": 5, "name": "Diabetes", "icon": "FaSyringe", "count": 20 },
+  { "id": 6, "name": "Heart Medicines", "icon": "FaHeart", "count": 35 },
+  { "id": 7, "name": "Skin Care", "icon": "FaHandHoldingMedical", "count": 40 },
+  { "id": 8, "name": "Eye Care", "icon": "FaEye", "count": 15 },
+  { "id": 9, "name": "Digestive Health", "icon": "FaStomach", "count": 28 },
+  { "id": 10, "name": "Allergy", "icon": "FaWind", "count": 22 }
+]

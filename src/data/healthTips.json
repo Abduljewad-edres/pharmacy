@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "Proper Use of Antibiotics",
+    "excerpt": "Learn how to use antibiotics correctly to prevent antibiotic resistance and ensure effective treatment.",
+    "content": "Antibiotics are powerful medicines that fight bacterial infections. Always complete the full course even if you feel better. Never share antibiotics or use leftover prescriptions. Take at regular intervals as prescribed. Report any side effects to your pharmacist immediately. Remember: antibiotics do not work against viral infections like colds and flu.",
+    "image": "https://placehold.co/400x250/2563eb/ffffff?text=Antibiotics",
+    "date": "2024-11-15",
+    "category": "Medications"
+  },
+  {
+    "id": 2,
+    "title": "Managing Diabetes Day to Day",
+    "excerpt": "Practical tips for blood sugar management, diet choices, and lifestyle changes for people living with diabetes.",
+    "content": "Managing diabetes requires consistent daily habits. Monitor your blood glucose regularly and keep a log. Follow a balanced diet low in refined sugars and processed foods. Exercise for at least 30 minutes most days. Take your medication at the same time each day. Attend regular check-ups with your GP and diabetes team. Stay hydrated and avoid smoking.",
+    "image": "https://placehold.co/400x250/7c3aed/ffffff?text=Diabetes+Care",
+    "date": "2024-11-10",
+    "category": "Chronic Conditions"
+  },
+  {
+    "id": 3,
+    "title": "Eating for a Healthy Heart",
+    "excerpt": "Dietary changes that can significantly reduce your risk of heart disease and improve cardiovascular health.",
+    "content": "Heart health starts on your plate. Eat plenty of fruits, vegetables, and wholegrains. Choose healthy fats found in olive oil, nuts, and oily fish. Reduce salt intake to help control blood pressure. Limit red meat and avoid processed meats. Drink alcohol in moderation. These changes alongside regular exercise can dramatically reduce heart disease risk.",
+    "image": "https://placehold.co/400x250/dc2626/ffffff?text=Heart+Health",
+    "date": "2024-11-05",
+    "category": "Nutrition"
+  },
+  {
+    "id": 4,
+    "title": "Recognising Common Illnesses",
+    "excerpt": "Know the difference between common colds, flu, and when to seek professional medical attention.",
+    "content": "Colds usually develop gradually with a runny nose, sore throat, and mild fatigue. Flu hits suddenly with high fever, severe body aches, and exhaustion. If symptoms include difficulty breathing, chest pain, or a temperature above 39°C, seek medical attention promptly. Keep your pharmacist in the loop — we can advise on when to see your GP.",
+    "image": "https://placehold.co/400x250/f59e0b/ffffff?text=Common+Illnesses",
+    "date": "2024-10-28",
+    "category": "General Health"
+  },
+  {
+    "id": 5,
+    "title": "Medication Safety at Home",
+    "excerpt": "Best practices for storing medicines safely, especially in homes with children and elderly family members.",
+    "content": "Store medicines in a cool, dry place away from sunlight. Keep all medicines out of children's reach — ideally in a locked cabinet. Check expiry dates regularly and dispose of expired medicines at the pharmacy. Never crush or split tablets unless advised. Keep medications in their original packaging with labels intact. Dispose of unused medicines responsibly.",
+    "image": "https://placehold.co/400x250/059669/ffffff?text=Medication+Safety",
+    "date": "2024-10-20",
+    "category": "Safety"
+  },
+  {
+    "id": 6,
+    "title": "First Aid Essentials Everyone Should Know",
+    "excerpt": "Life-saving first aid skills and the essential supplies every household should have ready.",
+    "content": "Every home should have a basic first aid kit including plasters, sterile gauze, antiseptic wipes, triangular bandages, and disposable gloves. Know how to perform CPR — take a free course at your local community centre. For burns, cool under running water for 20 minutes. For cuts, apply pressure with a clean cloth. Call 999 for any life-threatening emergency.",
+    "image": "https://placehold.co/400x250/16a34a/ffffff?text=First+Aid",
+    "date": "2024-10-15",
+    "category": "First Aid"
+  },
+  {
+    "id": 7,
+    "title": "Children's Health: Fever Guide",
+    "excerpt": "When to treat a child's fever at home and when to seek urgent medical attention.",
+    "content": "A fever in children is a temperature above 37.5°C. For children over 3 months, mild fevers can often be managed at home with paracetamol or ibuprofen at correct doses. Keep the child hydrated and lightly dressed. Seek urgent care if the temperature exceeds 39°C, if the child is under 3 months with any fever, if there's a rash, or if the child seems very unwell.",
+    "image": "https://placehold.co/400x250/ec4899/ffffff?text=Children+Health",
+    "date": "2024-10-08",
+    "category": "Children's Health"
+  },
+  {
+    "id": 8,
+    "title": "Mental Health and Medication",
+    "excerpt": "Understanding mental health medications, reducing stigma, and the importance of consistent treatment.",
+    "content": "Mental health medications like antidepressants and anxiety treatments are effective when taken consistently. Never stop medication suddenly without consulting your doctor. Expect some medicines to take 2–6 weeks before full effect. Speak openly with your pharmacist — everything is completely confidential. Combining medication with therapy often gives the best results. You are not alone.",
+    "image": "https://placehold.co/400x250/0891b2/ffffff?text=Mental+Health",
+    "date": "2024-09-30",
+    "category": "Mental Health"
+  }
+]

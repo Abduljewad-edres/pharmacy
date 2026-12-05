@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "Sarah Johnson",
+    "rating": 5,
+    "text": "MediCare Pharmacy has been our family's go-to pharmacy for years. The staff are incredibly knowledgeable and always take time to answer my questions. The home delivery service is a lifesaver!",
+    "avatar": "https://placehold.co/60x60/16a34a/ffffff?text=SJ",
+    "role": "Regular Customer"
+  },
+  {
+    "id": 2,
+    "name": "Michael Thompson",
+    "rating": 5,
+    "text": "I've been managing my diabetes for 10 years, and the support from this pharmacy has been outstanding. They always have my insulin in stock and the pharmacist gives excellent lifestyle advice.",
+    "avatar": "https://placehold.co/60x60/2563eb/ffffff?text=MT",
+    "role": "Diabetes Patient"
+  },
+  {
+    "id": 3,
+    "name": "Amina Hassan",
+    "rating": 5,
+    "text": "The blood pressure monitoring service is so convenient. The pharmacist noticed my pressure was high and referred me to my GP immediately. Their care potentially saved my life!",
+    "avatar": "https://placehold.co/60x60/7c3aed/ffffff?text=AH",
+    "role": "Long-term Customer"
+  },
+  {
+    "id": 4,
+    "name": "David Chen",
+    "rating": 4,
+    "text": "Extremely professional service. The same-day delivery is brilliant — had my prescription delivered within 2 hours. Prices are competitive and the staff are always friendly.",
+    "avatar": "https://placehold.co/60x60/0891b2/ffffff?text=DC",
+    "role": "Customer"
+  },
+  {
+    "id": 5,
+    "name": "Emma Williams",
+    "rating": 5,
+    "text": "As a new mum, I appreciate how the pharmacist takes time to explain children's dosages. The children's medicine range is excellent and staff are incredibly patient and helpful.",
+    "avatar": "https://placehold.co/60x60/ec4899/ffffff?text=EW",
+    "role": "Parent"
+  },
+  {
+    "id": 6,
+    "name": "Robert Patel",
+    "rating": 5,
+    "text": "I was travelling abroad and needed travel vaccinations last minute. They fitted me in the same day and the pharmacist gave thorough advice about health precautions. Highly recommend!",
+    "avatar": "https://placehold.co/60x60/f59e0b/ffffff?text=RP",
+    "role": "Frequent Traveller"
+  }
+]
