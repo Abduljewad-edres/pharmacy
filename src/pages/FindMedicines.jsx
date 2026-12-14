@@ -15,9 +15,13 @@ export default function FindMedicines() {
   const allCategories = ['All', ...categories.map(c => c.name)]
 
   const filtered = useMemo(() => {
+    const query = search.toLowerCase()
     return medicines.filter(m => {
-      const matchSearch = m.name.toLowerCase().includes(search.toLowerCase()) ||
-        m.description.toLowerCase().includes(search.toLowerCase())
+      const matchSearch = m.name.toLowerCase().includes(query) ||
+        (m.description || '').toLowerCase().includes(query) ||
+        (m.manufacturer || '').toLowerCase().includes(query) ||
+        (m.dosage || '').toLowerCase().includes(query) ||
+        (m.category || '').toLowerCase().includes(query)
       const matchCat = activeCategory === 'All' || m.category === activeCategory
       return matchSearch && matchCat
     })
@@ -75,9 +79,9 @@ export default function FindMedicines() {
           </p>
 
           {filtered.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
               {filtered.map((m, i) => (
-                <motion.div key={m.id} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} transition={{ delay: i * 0.03 }}>
+                <motion.div key={m._id || m.id} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} transition={{ delay: i * 0.03 }}>
                   <MedicineCard medicine={m} />
                 </motion.div>
               ))}

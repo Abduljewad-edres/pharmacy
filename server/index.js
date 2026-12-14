@@ -148,6 +148,72 @@ function cleanText(value, maxLength) {
   return typeof value === 'string' ? value.trim().slice(0, maxLength) : ''
 }
 
+function isValidDateString(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const parsed = new Date(`${value}T00:00:00Z`)
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value
+}
+
+function normalizeMedicinePayload(input, isCreate = false) {
+  const data = { ...input }
+  if (isCreate || 'name' in data) data.name = cleanText(data.name, 160)
+  if (isCreate && !data.name) return { error: 'Medicine name is required.' }
+  if (isCreate || 'category' in data) data.category = cleanText(data.category, 100)
+  if (isCreate || 'description' in data) data.description = cleanText(data.description, 1500)
+  if (isCreate || 'dosage' in data) data.dosage = cleanText(data.dosage, 120)
+  if (isCreate || 'manufacturer' in data) data.manufacturer = cleanText(data.manufacturer, 120)
+  if (isCreate || 'batchNumber' in data) data.batchNumber = cleanText(data.batchNumber, 80)
+  if (isCreate || 'image' in data) data.image = cleanText(data.image, 500)
+
+  if (isCreate || 'price' in data) {
+    const price = Number(data.price ?? 0)
+    if (!Number.isFinite(price) || price < 0) return { error: 'Price must be a valid non-negative number.' }
+    data.price = price
+  }
+
+  if (isCreate || 'stockQuantity' in data) {
+    const stockQuantity = Number(data.stockQuantity ?? 0)
+    if (!Number.isInteger(stockQuantity) || stockQuantity < 0) {
+      return { error: 'Stock amount must be a whole number of 0 or more.' }
+    }
+    data.stockQuantity = stockQuantity
+  }
+
+  if (isCreate || 'producedDate' in data) {
+    const producedDate = cleanText(data.producedDate, 20)
+    if (producedDate && !isValidDateString(producedDate)) {
+      return { error: 'Produced date must be a valid YYYY-MM-DD date.' }
+    }
+    data.producedDate = producedDate
+  }
+
+  if (isCreate || 'expireDate' in data) {
+    const expireDate = cleanText(data.expireDate, 20)
+    if (expireDate && !isValidDateString(expireDate)) {
+      return { error: 'Expire date must be a valid YYYY-MM-DD date.' }
+    }
+    data.expireDate = expireDate
+  }
+
+  if (data.producedDate && data.expireDate && data.expireDate < data.producedDate) {
+    return { error: 'Expire date cannot be earlier than the produced date.' }
+  }
+
+  if ('prescriptionRequired' in data || isCreate) {
+    data.prescriptionRequired = Boolean(data.prescriptionRequired)
+  }
+
+  const allowedAvailability = ['In Stock', 'Limited Stock', 'Out of Stock']
+  if (typeof data.stockQuantity === 'number' && data.stockQuantity === 0) {
+    data.availability = 'Out of Stock'
+  } else if (isCreate || 'availability' in data) {
+    const availability = cleanText(data.availability, 40)
+    data.availability = allowedAvailability.includes(availability) ? availability : 'In Stock'
+  }
+
+  return { data }
+}
+
 async function seedData() {
   for (const collection of collectionKeys) {
     const model = contentModels[collection]
@@ -194,12 +260,18 @@ app.post('/api/content/:collection', requireAdmin, getCollection, asyncRoute(asy
   if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
     return res.status(400).json({ message: 'A content record is required.' })
   }
+  let payload = req.body
+  if (req.collectionName === 'medicines') {
+    const { data, error } = normalizeMedicinePayload(req.body, true)
+    if (error) return res.status(400).json({ message: error })
+    payload = data
+  }
   const sequence = await Sequence.findByIdAndUpdate(
     req.collectionName,
     { $inc: { value: 1 } },
     { upsert: true, new: true, setDefaultsOnInsert: true },
   )
-  const record = await req.contentModel.create({ ...req.body, id: sequence.value })
+  const record = await req.contentModel.create({ ...payload, id: sequence.value })
   return res.status(201).json(record)
 }))
 
@@ -207,7 +279,13 @@ app.put('/api/content/:collection/:id', requireAdmin, getCollection, asyncRoute(
   const updates = { ...req.body }
   for (const field of ['_id', 'id', '__v', 'createdAt', 'updatedAt']) delete updates[field]
   if (!Object.keys(updates).length) return res.status(400).json({ message: 'Provide fields to update.' })
-  const record = await req.contentModel.findByIdAndUpdate(req.params.id, { $set: updates }, {
+  let payload = updates
+  if (req.collectionName === 'medicines') {
+    const { data, error } = normalizeMedicinePayload(updates, false)
+    if (error) return res.status(400).json({ message: error })
+    payload = data
+  }
+  const record = await req.contentModel.findByIdAndUpdate(req.params.id, { $set: payload }, {
     new: true,
     runValidators: true,
   })
@@ -319,15 +397,46 @@ app.patch('/api/messages/:id/status', requireAdmin, asyncRoute(async (req, res) 
 }))
 
 app.get('/api/admin/summary', requireAdmin, asyncRoute(async (req, res) => {
-  const [orders, collections] = await Promise.all([
+  const [orders, collections, medicines] = await Promise.all([
     Order.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
     Promise.all(collectionKeys.map(async key => [key, await contentModels[key].countDocuments()])),
+    contentModels.medicines.find().sort({ id: 1 }).lean(),
   ])
+  const today = new Date().toISOString().slice(0, 10)
+  const soonDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+  const toAlertSummary = medicine => ({
+    _id: medicine._id,
+    id: medicine.id,
+    name: medicine.name,
+    category: medicine.category || '',
+    stockQuantity: typeof medicine.stockQuantity === 'number' ? medicine.stockQuantity : null,
+    availability: medicine.availability || '',
+    producedDate: medicine.producedDate || '',
+    expireDate: medicine.expireDate || '',
+    batchNumber: medicine.batchNumber || '',
+    isPublished: medicine.isPublished !== false,
+  })
+
+  const expired = medicines
+    .filter(medicine => isValidDateString(medicine.expireDate) && medicine.expireDate <= today)
+    .map(toAlertSummary)
+  const outOfStock = medicines
+    .filter(medicine => (typeof medicine.stockQuantity === 'number' && medicine.stockQuantity <= 0) || medicine.availability === 'Out of Stock')
+    .map(toAlertSummary)
+  const expiringSoon = medicines
+    .filter(medicine => isValidDateString(medicine.expireDate) && medicine.expireDate > today && medicine.expireDate <= soonDate)
+    .map(toAlertSummary)
+
   return res.json({
     orderCount: orders.reduce((total, group) => total + group.count, 0),
     newMessageCount: await ContactMessage.countDocuments({ status: 'New' }),
     ordersByStatus: Object.fromEntries(orders.map(group => [group._id, group.count])),
     contentCounts: Object.fromEntries(collections),
+    medicineAlerts: {
+      expired,
+      outOfStock,
+      expiringSoon,
+    },
   })
 }))
 
