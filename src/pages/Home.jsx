@@ -82,7 +82,7 @@ export default function Home() {
             <motion.div variants={fadeUp} transition={{ duration: 0.5 }}>
               <span className="inline-flex items-center gap-2 pill bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-6">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Your Trusted Community Pharmacy
+               
               </span>
             </motion.div>
             <motion.h1
